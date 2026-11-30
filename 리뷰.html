@@ -1,497 +1,80 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>노르드남</title>
-    
-    <!-- React & ReactDOM -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    
-    <!-- Babel -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        netflix: {
-                            red: '#E50914',
-                            black: '#141414',
-                            dark: '#181818',
-                            gray: '#2F2F2F'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Noto Sans KR', 'sans-serif'],
-                        brand: ['Bebas Neue', 'cursive'],
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.3s ease-out',
-                        'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-                    },
-                    keyframes: {
-                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
-                        slideUp: { '0%': { transform: 'translateY(50px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background-color: #141414; color: #fff; overflow-x: hidden; }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #141414; }
-        ::-webkit-scrollbar-thumb { background: #404040; border-radius: 4px; }
-        .iframe-container { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; background: #000; }
-        .iframe-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-        .scroll-smooth { scroll-behavior: smooth; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="영화와 드라마를 찾아보고 나만의 감상 기록을 남기는 노르드남">
+  <title>노르드남 — 나만의 영화·드라마 로그</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.themoviedb.org">
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#141414;--panel:#181818;--panel2:#222;--muted:#aaa;--red:#e50914;--border:#333;--focus:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:#fff;font-family:'Noto Sans KR',sans-serif;overflow-x:hidden} button,input,textarea{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px} .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#090909ed,#09090990,transparent);padding:16px clamp(16px,5vw,72px)} .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1600px;margin:auto}.brand{border:0;background:none;color:var(--red);font:40px 'Bebas Neue',sans-serif;letter-spacing:.04em;text-decoration:none}.search-wrap{display:flex;align-items:center;gap:8px;border:1px solid #777;border-radius:6px;background:#0009;padding:6px 10px}.search-wrap input{width:min(38vw,310px);min-width:130px;border:0;background:transparent;color:#fff;padding:5px}.search-wrap button,.icon-btn{border:0;background:none;color:#fff;padding:6px}.container{max-width:1600px;margin:auto;padding:120px clamp(16px,5vw,72px) 70px}.section{margin:0 0 48px}.section h2{font-size:24px;margin:0 0 16px}.muted{color:var(--muted)}.status{padding:18px;color:#bbb;text-align:center}.error{color:#ff9da2}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.poster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}.poster{position:relative;aspect-ratio:2/3;border:0;border-radius:7px;overflow:hidden;padding:0;background:#252525;color:white;text-align:left}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster .caption{position:absolute;inset:auto 0 0;padding:42px 12px 12px;background:linear-gradient(transparent,#000e);opacity:0;transition:opacity .2s}.poster:hover .caption,.poster:focus-visible .caption{opacity:1}.poster .media-tag{position:absolute;top:8px;left:8px;background:#000b;border:1px solid #ffffff55;border-radius:4px;padding:2px 6px;font-size:11px}.slider{display:flex;gap:16px;overflow:auto;padding:4px 3px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#555 transparent}.slider .poster{flex:0 0 180px;scroll-snap-align:start}.slider .poster .caption{opacity:1}.actions{display:flex;gap:8px;margin-top:9px}.btn{border:0;border-radius:5px;padding:9px 15px;font-weight:700;background:#fff;color:#111}.btn.secondary{background:#555;color:#fff}.btn.red{background:var(--red);color:#fff}.btn.small{font-size:12px;padding:6px 9px}.review{display:flex;gap:15px;background:var(--panel);border:1px solid transparent;border-radius:8px;padding:14px}.review:hover{border-color:var(--border)}.review img{width:78px;height:112px;object-fit:cover;border-radius:5px;background:#292929}.review-main{min-width:0;flex:1}.review-title{font-size:17px;margin:0 0 4px}.review-top{display:flex;justify-content:space-between;gap:12px}.review-actions{display:flex;gap:8px;align-items:start}.text-btn{border:0;background:none;color:#bbb;padding:4px}.text-btn:hover{color:white}.stars{color:var(--red);letter-spacing:2px;margin:9px 0}.review-content{color:#ddd;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.empty{padding:45px 15px;text-align:center;color:#aaa}.modal-backdrop{position:fixed;inset:0;z-index:40;background:#000d;display:grid;place-items:center;padding:18px}.modal{position:relative;background:var(--panel);width:min(900px,100%);max-height:90vh;overflow:auto;border-radius:10px;box-shadow:0 20px 70px #000;padding:24px}.modal.small-modal{width:min(520px,100%)}.modal h2{margin:0 38px 20px 0}.close{position:absolute;top:13px;right:13px;width:42px;height:42px;border:0;border-radius:50%;background:#333;color:#fff;font-size:22px}.detail-hero{position:relative;height:clamp(230px,40vw,390px);margin:-24px -24px 20px;background:#222}.detail-hero img{width:100%;height:100%;object-fit:cover}.detail-overlay{position:absolute;inset:0;background:linear-gradient(0deg,var(--panel),transparent 75%);display:flex;flex-direction:column;justify-content:end;padding:24px}.detail-overlay h2{font:clamp(32px,6vw,54px) 'Bebas Neue','Noto Sans KR',sans-serif;margin:0 0 12px}.detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px;color:#ddd}.form-field{margin:18px 0}.form-field label{display:block;color:#ccc;margin-bottom:8px}.form-field textarea{width:100%;height:140px;resize:vertical;background:#252525;color:#fff;border:1px solid #444;border-radius:5px;padding:12px}.rating{display:flex;gap:5px}.rating button{border:0;background:none;color:#555;font-size:30px;padding:0 2px}.rating button.selected{color:var(--red)}.field-error{min-height:1.4em;color:#ff9da2;font-size:13px}.trailer-frame{position:relative;aspect-ratio:16/9;background:#000}.trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.api-panel{max-width:1600px;margin:12px auto 0;padding:0 clamp(16px,5vw,72px);color:#bbb;font-size:12px}.api-panel details{background:#191919;border:1px solid #333;border-radius:6px;padding:10px}.api-panel input{width:min(460px,70vw);background:#111;color:white;border:1px solid #555;padding:8px;border-radius:4px}.api-panel button{background:#444;color:white;border:0;border-radius:4px;padding:8px 10px;margin-left:5px}.api-note{margin:8px 0}.attribution{font-size:12px;color:#888;text-align:center;margin-top:38px}.hidden{display:none!important}
+    @media(max-width:700px){.brand{font-size:32px}.bar{align-items:flex-start}.search-wrap input{width:130px}.container{padding-top:108px}.cards{grid-template-columns:1fr}.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.slider .poster{flex-basis:145px}.review-top{display:block}.review-actions{margin-top:6px}.modal{padding:18px}.detail-hero{margin:-18px -18px 15px}.detail-overlay{padding:18px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
 </head>
 <body>
-    <div id="root"></div>
-
-    <script type="text/babel">
-        const { useState, useEffect, useMemo, useRef } = React;
-
-        // --- Icons ---
-        const IconStar = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}><path fillRule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clipRule="evenodd" /></svg>;
-        const IconPlay = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}><path fillRule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clipRule="evenodd" /></svg>;
-        const IconSearch = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={className}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>;
-        const IconX = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={className}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>;
-        const IconEdit = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={className}><path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg>;
-        const IconTrash = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={className}><path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>;
-        const IconChevronLeft = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={className}><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>;
-        const IconChevronRight = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={className}><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>;
-
-        const Button = ({ children, onClick, variant = 'primary', className = '' }) => {
-            const base = "px-4 py-2 rounded font-bold transition-all flex items-center justify-center gap-2 text-sm";
-            const styles = {
-                primary: "bg-white text-black hover:bg-gray-200",
-                secondary: "bg-gray-600/70 text-white hover:bg-gray-600/90",
-                red: "bg-netflix-red text-white hover:bg-red-700"
-            };
-            return <button onClick={onClick} className={`${base} ${styles[variant]} ${className}`}>{children}</button>;
-        };
-
-        const getContentInfo = (item) => {
-            const isTV = item.media_type === 'tv' || item.name;
-            return {
-                title: item.title || item.name,
-                date: item.release_date || item.first_air_date || '',
-                isTV: isTV,
-                year: (item.release_date || item.first_air_date || '').split('-')[0]
-            };
-        };
-
-        const ReviewRow = ({ review, onDelete, onEdit, onDetail }) => {
-            const { movie } = review;
-            const { title, isTV } = getContentInfo(movie);
-            const imageUrl = movie.poster_path ? `https://image.tmdb.org/t/p/w200${movie.poster_path}` : 'https://via.placeholder.com/100';
-
-            return (
-                <div className="flex gap-4 p-4 bg-[#181818] rounded hover:bg-[#222] transition-colors group relative overflow-hidden border border-transparent hover:border-gray-800">
-                    <img src={imageUrl} alt={title} className="w-20 h-28 object-cover rounded cursor-pointer" onClick={() => onDetail(movie)} />
-                    <div className="flex-1 min-w-0 flex flex-col z-10">
-                        <div className="flex justify-between items-start">
-                            <div>
-                                <div className="flex items-center gap-2 mb-1">
-                                    <span className={`text-[9px] px-1.5 py-0.5 rounded font-black ${isTV ? 'bg-netflix-red' : 'bg-gray-600'}`}>{isTV ? 'S' : 'M'}</span>
-                                    <h3 className="font-bold text-lg cursor-pointer hover:text-gray-300 truncate" onClick={() => onDetail(movie)}>{title}</h3>
-                                </div>
-                                <p className="text-gray-500 text-xs">{new Date(review.date).toLocaleDateString()}</p>
-                            </div>
-                            <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <button onClick={() => onEdit(review)} className="text-gray-400 hover:text-white">수정</button>
-                                <button onClick={() => onDelete(review.id)} className="text-gray-400 hover:text-netflix-red">삭제</button>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-1 my-2">
-                            {[1,2,3,4,5].map(s => <IconStar key={s} className={`w-4 h-4 ${s <= review.rating ? 'text-netflix-red' : 'text-gray-600'}`} />)}
-                        </div>
-                        
-                        <p className="text-gray-300 text-sm line-clamp-3">
-                            {review.content}
-                        </p>
-                    </div>
-                </div>
-            );
-        };
-
-        const TrailerModal = ({ isOpen, onClose, videoKey }) => {
-            if (!isOpen) return null;
-            return (
-                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 animate-fade-in" onClick={onClose}>
-                    <div className="w-full max-w-5xl p-4 animate-slide-up" onClick={e => e.stopPropagation()}>
-                        <div className="flex justify-end mb-2">
-                            <button onClick={onClose} className="text-white flex items-center gap-2 hover:text-gray-300">
-                                닫기 <IconX className="w-6 h-6" />
-                            </button>
-                        </div>
-                        {videoKey ? (
-                            <div className="space-y-4">
-                                <div className="iframe-container bg-black rounded-lg overflow-hidden shadow-2xl border border-gray-800">
-                                    <iframe 
-                                        src={`https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1`} 
-                                        title="Trailer" 
-                                        frameBorder="0" 
-                                        referrerPolicy="strict-origin-when-cross-origin"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                        allowFullScreen
-                                    ></iframe>
-                                </div>
-                                <div className="text-center p-4 bg-[#222] rounded-lg">
-                                    <p className="text-gray-400 text-sm mb-3">혹시 화면이 까맣게 나오거나 재생이 안 되나요?<br/>제작사의 요청으로 웹사이트 재생이 차단된 영상일 수 있습니다.</p>
-                                    <a 
-                                        href={`https://www.youtube.com/watch?v=${videoKey}`} 
-                                        target="_blank" 
-                                        className="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-md font-bold transition-colors w-full sm:w-auto"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" className="w-5 h-5"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
-                                        YouTube 앱에서 바로 보기
-                                    </a>
-                                </div>
-                            </div>
-                        ) : (
-                            <div className="text-center py-20 text-gray-500">
-                                <p className="text-2xl mb-2">😭</p>
-                                <p>공식 예고편을 찾을 수 없습니다.</p>
-                                <p className="text-xs mt-2">API 키가 올바른지 확인해주세요.</p>
-                            </div>
-                        )}
-                    </div>
-                </div>
-            );
-        };
-
-        const App = () => {
-            const [apiKey] = useState(() => localStorage.getItem('tmdb_api_key') || '732bf2067083847338a4255754bbefea');
-            const [searchTerm, setSearchTerm] = useState('');
-            const [results, setResults] = useState([]);
-            const [reviews, setReviews] = useState(() => JSON.parse(localStorage.getItem('my_movie_reviews') || '[]'));
-            const [genresMap, setGenresMap] = useState({});
-            const [nowPlaying, setNowPlaying] = useState([]);
-            
-            const scrollRef = useRef(null);
-
-            const [detailItem, setDetailItem] = useState(null);
-            const [isDetailOpen, setIsDetailOpen] = useState(false);
-            const [isReviewOpen, setIsReviewOpen] = useState(false);
-            const [editingReview, setEditingReview] = useState(null);
-            
-            const [isTrailerOpen, setIsTrailerOpen] = useState(false);
-            const [trailerKey, setTrailerKey] = useState(null);
-
-            const [reviewForm, setReviewForm] = useState({ rating: 5, content: '', item: null });
-
-            useEffect(() => localStorage.setItem('my_movie_reviews', JSON.stringify(reviews)), [reviews]);
-            
-            useEffect(() => {
-                fetch(`https://api.themoviedb.org/3/genre/movie/list?api_key=${apiKey}&language=ko-KR`)
-                    .then(r => r.json()).then(d => {
-                        const map = {}; d.genres?.forEach(g => map[g.id] = g.name); setGenresMap(map);
-                    });
-                
-                fetch(`https://api.themoviedb.org/3/movie/now_playing?api_key=${apiKey}&language=ko-KR&page=1`)
-                    .then(r => r.json())
-                    .then(d => {
-                        const validMovies = (d.results || []).filter(m => m.poster_path);
-                        setNowPlaying(validMovies);
-                    })
-                    .catch(err => console.error("최신 영화 로딩 실패:", err));
-            }, []);
-
-            const scroll = (direction) => {
-                if (scrollRef.current) {
-                    const { current } = scrollRef;
-                    const scrollAmount = direction === 'left' ? -window.innerWidth / 2 : window.innerWidth / 2;
-                    current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-                }
-            };
-
-            const handleSearch = async (e) => {
-                e.preventDefault();
-                if (!searchTerm.trim()) {
-                    setResults([]);
-                    return;
-                }
-                try {
-                    const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${apiKey}&language=ko-KR&query=${encodeURIComponent(searchTerm)}`);
-                    const data = await res.json();
-                    setResults((data.results || []).filter(item => item.media_type !== 'person'));
-                } catch (err) {}
-            };
-
-            const fetchDetail = async (item) => {
-                const { isTV } = getContentInfo(item);
-                const type = isTV ? 'tv' : 'movie';
-                try {
-                    const res = await fetch(`https://api.themoviedb.org/3/${type}/${item.id}?api_key=${apiKey}&language=ko-KR&append_to_response=credits`);
-                    const data = await res.json();
-                    setDetailItem({ ...data, media_type: type });
-                    setIsDetailOpen(true);
-                } catch (err) {}
-            };
-
-            const playTrailer = async (item) => {
-                const { isTV } = getContentInfo(item);
-                const type = isTV ? 'tv' : 'movie';
-                try {
-                    const res = await fetch(`https://api.themoviedb.org/3/${type}/${item.id}/videos?api_key=${apiKey}&language=ko-KR`);
-                    let data = await res.json();
-                    
-                    if (!data.results || data.results.length === 0) {
-                        const resEn = await fetch(`https://api.themoviedb.org/3/${type}/${item.id}/videos?api_key=${apiKey}&language=en-US`);
-                        data = await resEn.json();
-                    }
-
-                    const video = data.results?.find(v => v.type === 'Trailer' && v.site === 'YouTube') 
-                               || data.results?.find(v => v.type === 'Teaser' && v.site === 'YouTube')
-                               || data.results?.[0];
-
-                    setTrailerKey(video ? video.key : null);
-                    setIsTrailerOpen(true);
-                } catch (err) {
-                    setTrailerKey(null);
-                    setIsTrailerOpen(true);
-                }
-            };
-
-            const openReview = (item, review = null) => {
-                setReviewForm({
-                    item: item,
-                    rating: review ? review.rating : 5,
-                    content: review ? review.content : '',
-                });
-                setEditingReview(review);
-                setIsReviewOpen(true);
-            };
-
-            const saveReview = () => {
-                if (!reviewForm.content.trim()) return alert('내용을 입력하세요');
-                const newReview = {
-                    id: editingReview ? editingReview.id : Date.now(),
-                    movie: reviewForm.item,
-                    rating: reviewForm.rating,
-                    content: reviewForm.content,
-                    date: new Date().toISOString()
-                };
-
-                setReviews(prev => editingReview 
-                    ? prev.map(r => r.id === editingReview.id ? newReview : r) 
-                    : [newReview, ...prev]
-                );
-                setIsReviewOpen(false);
-            };
-
-            return (
-                <div className="min-h-screen pb-20 font-sans selection:bg-netflix-red selection:text-white">
-                    <header className="fixed top-0 w-full z-40 bg-gradient-to-b from-black/90 to-transparent">
-                        <div className="px-4 md:px-12 py-4 flex justify-between items-center">
-                            <h1 className="text-3xl md:text-4xl font-brand text-netflix-red drop-shadow-md cursor-pointer" onClick={() => {setSearchTerm(''); setResults([]); window.scrollTo(0,0);}}>NORD-NAM</h1>
-                            <div className="flex gap-4">
-                                <div className="flex items-center bg-black/50 border border-white/30 px-3 py-1 rounded focus-within:border-white">
-                                    <IconSearch className="w-5 h-5 text-gray-300" />
-                                    <form onSubmit={handleSearch}>
-                                        <input 
-                                            value={searchTerm} onChange={e => setSearchTerm(e.target.value)} 
-                                            placeholder="제목, 사람, 장르" 
-                                            className="bg-transparent text-white text-sm px-2 py-1 w-24 focus:w-48 outline-none transition-all placeholder-gray-400"
-                                        />
-                                    </form>
-                                    {searchTerm && (
-                                        <button onClick={() => {setSearchTerm(''); setResults([]);}} className="text-gray-400 hover:text-white">
-                                            <IconX className="w-4 h-4" />
-                                        </button>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    </header>
-
-                    <main className="pt-28 px-4 md:px-12 max-w-[1600px] mx-auto space-y-12">
-                        
-                        {searchTerm && (
-                            <section>
-                                <h2 className="text-xl font-bold text-gray-400 mb-4 flex items-center gap-2">
-                                    <IconSearch className="w-5 h-5" /> 검색 결과
-                                </h2>
-                                {results.length > 0 ? (
-                                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
-                                        {results.map(item => {
-                                            const { title, isTV } = getContentInfo(item);
-                                            return (
-                                                <div key={item.id} className="relative aspect-[2/3] bg-[#222] rounded overflow-hidden cursor-pointer group" onClick={() => fetchDetail(item)}>
-                                                    <img src={item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : 'https://via.placeholder.com/300'} className="w-full h-full object-cover" />
-                                                    <div className="absolute top-1 left-1 bg-black/70 px-1.5 rounded text-[10px] font-bold border border-white/20">{isTV ? 'TV' : 'MOV'}</div>
-                                                    <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
-                                                        <h3 className="font-bold text-sm leading-tight mb-2">{title}</h3>
-                                                        <div className="flex gap-2">
-                                                            <button onClick={(e) => {e.stopPropagation(); openReview(item)}} className="flex-1 bg-white text-black text-xs font-bold py-1.5 rounded">리뷰</button>
-                                                            <button onClick={(e) => {e.stopPropagation(); fetchDetail(item)}} className="p-1.5 border border-gray-400 rounded-full"><IconSearch className="w-4 h-4" /></button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            )
-                                        })}
-                                    </div>
-                                ) : (
-                                    <div className="text-center py-20 text-gray-500">
-                                        <p>검색 결과가 없습니다.</p>
-                                    </div>
-                                )}
-                            </section>
-                        )}
-
-                        {!searchTerm && nowPlaying.length > 0 && (
-                            <section>
-                                <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
-                                    <span className="text-netflix-red font-black text-3xl tracking-tighter">NOW PLAYING</span> 최신 개봉작
-                                </h2>
-                                <p className="text-gray-400 text-sm mb-4">현재 극장에서 상영 중인 따끈따끈한 영화들입니다.</p>
-                                
-                                <div className="relative group/slider">
-                                    <button 
-                                        onClick={() => scroll('left')} 
-                                        className="absolute left-0 top-0 bottom-4 z-20 bg-black/50 hover:bg-black/70 w-12 flex items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-opacity duration-300 backdrop-blur-sm cursor-pointer rounded-r-md"
-                                    >
-                                        <IconChevronLeft className="w-10 h-10 text-white" />
-                                    </button>
-
-                                    <div ref={scrollRef} className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x p-1 scroll-smooth">
-                                        {nowPlaying.map(item => (
-                                            <div key={item.id} 
-                                                className="flex-none w-[160px] md:w-[200px] cursor-pointer group relative rounded-lg overflow-hidden snap-start transition-all duration-300 hover:scale-105 hover:shadow-xl hover:z-10" 
-                                                onClick={() => fetchDetail(item)}>
-                                                <div className="aspect-[2/3]">
-                                                    <img 
-                                                        src={`https://image.tmdb.org/t/p/w500${item.poster_path}`} 
-                                                        className="w-full h-full object-cover" 
-                                                        alt={item.title}
-                                                    />
-                                                </div>
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
-                                                    <h3 className="font-bold text-white text-sm leading-tight drop-shadow-md">{item.title}</h3>
-                                                    <p className="text-xs text-gray-300 mt-1">{item.release_date}</p>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    <button 
-                                        onClick={() => scroll('right')} 
-                                        className="absolute right-0 top-0 bottom-4 z-20 bg-black/50 hover:bg-black/70 w-12 flex items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-opacity duration-300 backdrop-blur-sm cursor-pointer rounded-l-md"
-                                    >
-                                        <IconChevronRight className="w-10 h-10 text-white" />
-                                    </button>
-                                </div>
-                            </section>
-                        )}
-
-                        {!searchTerm && (
-                            <section>
-                                {reviews.length > 0 ? (
-                                    <h2 className="text-2xl font-bold mb-6 border-l-4 border-netflix-red pl-3 flex items-center gap-3">
-                                        MY LOG <span className="text-gray-500 text-base font-normal">({reviews.length})</span>
-                                    </h2>
-                                ) : (
-                                    nowPlaying.length === 0 && (
-                                        <div className="h-[40vh] flex flex-col items-center justify-center text-center space-y-4 opacity-40">
-                                            <h2 className="text-4xl font-brand">START YOUR LOG</h2>
-                                            <p>상단 검색창을 이용해 영화나 드라마를 찾아보세요.</p>
-                                        </div>
-                                    )
-                                )}
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    {reviews.map(review => (
-                                        <ReviewRow 
-                                            key={review.id} review={review} 
-                                            onDelete={id => { if(confirm('이 기록을 삭제하시겠습니까?')) setReviews(prev => prev.filter(r => r.id !== id)) }}
-                                            onEdit={r => openReview(r.movie, r)}
-                                            onDetail={fetchDetail}
-                                        />
-                                    ))}
-                                </div>
-                            </section>
-                        )}
-                    </main>
-
-                    {isDetailOpen && detailItem && (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in" onClick={() => setIsDetailOpen(false)}>
-                            <div className="bg-[#181818] w-full max-w-4xl rounded-lg shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto animate-slide-up relative" onClick={e => e.stopPropagation()}>
-                                <button onClick={() => setIsDetailOpen(false)} className="absolute top-4 right-4 z-10 bg-[#181818]/50 rounded-full p-2 hover:bg-white/20"><IconX className="w-6 h-6" /></button>
-                                <div className="relative h-[400px]">
-                                    {detailItem.backdrop_path ? <img src={`https://image.tmdb.org/t/p/w1280${detailItem.backdrop_path}`} className="w-full h-full object-cover" /> : <div className="bg-[#222] w-full h-full" />}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-transparent to-transparent"></div>
-                                    <div className="absolute bottom-0 p-8 w-full">
-                                        <h2 className="text-4xl md:text-5xl font-brand font-bold mb-4 drop-shadow-lg">{getContentInfo(detailItem).title}</h2>
-                                        <div className="flex gap-4 mt-6">
-                                            <Button onClick={() => playTrailer(detailItem)} variant="primary" className="text-lg px-8 py-3">
-                                                <IconPlay className="w-6 h-6" /> 예고편 재생
-                                            </Button>
-                                            <Button onClick={() => {setIsDetailOpen(false); openReview(detailItem)}} variant="secondary" className="text-lg px-8 py-3">
-                                                <IconEdit className="w-6 h-6" /> 리뷰
-                                            </Button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="p-8 text-gray-300 leading-relaxed">
-                                    <p className="text-lg font-light">{detailItem.overview || "상세 줄거리가 등록되지 않은 작품입니다."}</p>
-                                    <div className="mt-6 pt-6 border-t border-gray-800 text-sm grid grid-cols-2 gap-4">
-                                        <div><span className="text-gray-500 font-bold">장르:</span> {detailItem.genres?.map(g => g.name).join(', ')}</div>
-                                        <div><span className="text-gray-500 font-bold">개봉:</span> {getContentInfo(detailItem).date}</div>
-                                        <div><span className="text-gray-500 font-bold">평점:</span> ⭐ {detailItem.vote_average?.toFixed(1)}</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-
-                    {isReviewOpen && reviewForm.item && (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 animate-fade-in" onClick={() => setIsReviewOpen(false)}>
-                            <div className="bg-[#181818] w-full max-w-lg p-8 rounded-lg animate-slide-up border border-gray-800" onClick={e => e.stopPropagation()}>
-                                <h2 className="text-2xl font-bold mb-6">리뷰 작성</h2>
-                                <div className="space-y-4">
-                                    <div>
-                                        <label className="text-sm text-gray-400 block mb-2">평점</label>
-                                        <div className="flex gap-1">
-                                            {[1,2,3,4,5].map(s => <button key={s} onClick={() => setReviewForm({...reviewForm, rating: s})}><IconStar className={`w-8 h-8 ${s <= reviewForm.rating ? 'text-netflix-red' : 'text-gray-700'}`} /></button>)}
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <label className="text-sm text-gray-400 block mb-2">내용</label>
-                                        <textarea 
-                                            value={reviewForm.content} onChange={e => setReviewForm({...reviewForm, content: e.target.value})} 
-                                            className="w-full h-32 bg-[#222] rounded p-3 text-white outline-none focus:ring-1 focus:ring-netflix-red" 
-                                            placeholder="이 작품, 어떠셨나요? 감상평을 남겨주세요."
-                                        />
-                                    </div>
-                                    <Button onClick={saveReview} variant="red" className="w-full py-3 text-lg">저장</Button>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                    <TrailerModal isOpen={isTrailerOpen} onClose={() => setIsTrailerOpen(false)} videoKey={trailerKey} />
-                </div>
-            );
-        };
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
+  <header><div class="bar">
+    <a href="#top" id="homeLink" class="brand" aria-label="노르드남 홈">NORD-NAM</a>
+    <form id="searchForm" class="search-wrap" role="search">
+      <label class="sr-only" for="searchInput">영화 또는 드라마 검색</label>
+      <input id="searchInput" type="search" placeholder="제목 검색" autocomplete="off">
+      <button type="submit" aria-label="검색">⌕</button>
+      <button type="button" id="clearSearch" class="hidden" aria-label="검색어 지우기">×</button>
+    </form>
+  </div></header>
+  <div class="api-panel"><details><summary>TMDB API 설정</summary><p class="api-note">이 정적 페이지에서는 API 키가 브라우저에 저장되고 요청에 사용됩니다. 공개/공유 배포용이라면 키를 직접 입력하지 말고 서버 프록시를 사용하세요.</p><label for="apiKeyInput">TMDB API 키</label> <input id="apiKeyInput" type="password" autocomplete="off" placeholder="API 키 입력"><button id="saveApiKey" type="button">저장</button><button id="removeApiKey" type="button">키 삭제</button><span id="apiKeyStatus" role="status"></span></details></div>
+  <main id="top" class="container">
+    <section id="searchSection" class="section hidden" aria-labelledby="searchHeading"><h2 id="searchHeading">검색 결과</h2><div id="searchStatus" class="status" role="status" aria-live="polite"></div><div id="searchResults" class="poster-grid"></div></section>
+    <section id="nowSection" class="section" aria-labelledby="nowHeading"><h2 id="nowHeading"><span style="color:var(--red);font-family:'Bebas Neue',sans-serif;font-size:32px">NOW PLAYING</span> 최신 개봉작</h2><p class="muted">현재 극장에서 상영 중인 영화</p><div id="nowStatus" class="status" role="status" aria-live="polite">API 키를 설정하면 최신 영화를 불러옵니다.</div><div id="nowPlaying" class="slider"></div></section>
+    <section id="logSection" class="section" aria-labelledby="logHeading"><h2 id="logHeading">MY LOG <span id="reviewCount" class="muted" style="font-size:15px"></span></h2><div id="reviews" class="cards"></div><div id="emptyLog" class="empty hidden">아직 기록이 없습니다. 위 검색창에서 작품을 찾아 감상평을 남겨보세요.</div></section>
+    <p class="attribution">영화 정보 및 이미지는 TMDB에서 제공합니다. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </main>
+  <div id="modalRoot"></div>
+  <script>
+  (()=>{
+    'use strict';
+    const API='https://api.themoviedb.org/3';
+    const IMG='https://image.tmdb.org/t/p/';
+    const $=s=>document.querySelector(s);
+    const els={searchForm:$('#searchForm'),searchInput:$('#searchInput'),clearSearch:$('#clearSearch'),searchSection:$('#searchSection'),searchStatus:$('#searchStatus'),searchResults:$('#searchResults'),nowStatus:$('#nowStatus'),nowPlaying:$('#nowPlaying'),reviews:$('#reviews'),emptyLog:$('#emptyLog'),reviewCount:$('#reviewCount'),modalRoot:$('#modalRoot'),apiKeyInput:$('#apiKeyInput'),apiKeyStatus:$('#apiKeyStatus')};
+    let apiKey=readStorage('nordnam_tmdb_key','');
+    let reviews=readReviews();
+    let searchController=null, lastFocus=null;
+    els.apiKeyInput.value=apiKey;
+    function readStorage(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
+    function readReviews(){try{const d=JSON.parse(localStorage.getItem('my_movie_reviews')||'[]');return Array.isArray(d)?d.filter(x=>x&&x.id&&x.movie&&typeof x.content==='string'):[]}catch{return[]}}
+    function persistReviews(){try{localStorage.setItem('my_movie_reviews',JSON.stringify(reviews));return true}catch{announce('저장 공간을 사용할 수 없어 기록을 저장하지 못했습니다.');return false}}
+    function announce(message){const live=document.getElementById('liveMessage');if(live)live.textContent=message}
+    function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function info(item){const tv=item.media_type==='tv'||(!item.media_type&&!!item.name);return {tv,title:item.title||item.name||'제목 미상',date:item.release_date||item.first_air_date||''}}
+    function img(path,size='w500'){return path?IMG+size+path:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"><rect width="100%" height="100%" fill="#292929"/><text x="50%" y="50%" fill="#aaa" text-anchor="middle" font-size="18">이미지 없음</text></svg>')}
+    function setStatus(node,msg,error=false){node.textContent=msg;node.classList.toggle('error',error);node.classList.toggle('hidden',!msg)}
+    async function request(path,signal){if(!apiKey)throw new Error('TMDB API 키를 먼저 설정해 주세요.');const url=new URL(API+path);url.searchParams.set('api_key',apiKey);url.searchParams.set('language','ko-KR');const res=await fetch(url,{signal});if(!res.ok){let message=`요청에 실패했습니다 (${res.status}).`;try{const body=await res.json();message=body.status_message||message}catch{}throw new Error(message)}return res.json()}
+    function saveKey(){apiKey=els.apiKeyInput.value.trim();try{if(apiKey)localStorage.setItem('nordnam_tmdb_key',apiKey);else localStorage.removeItem('nordnam_tmdb_key');els.apiKeyStatus.textContent=apiKey?'키를 이 브라우저에 저장했습니다.':'키를 삭제했습니다.';loadNowPlaying()}catch{els.apiKeyStatus.textContent='브라우저 저장소에 접근할 수 없습니다.'}}
+    $('#saveApiKey').addEventListener('click',saveKey);$('#removeApiKey').addEventListener('click',()=>{els.apiKeyInput.value='';saveKey()});
+    async function loadNowPlaying(){els.nowPlaying.replaceChildren();if(!apiKey){setStatus(els.nowStatus,'TMDB API 키를 설정하면 최신 영화를 불러옵니다.');return}setStatus(els.nowStatus,'최신 영화를 불러오는 중…');try{const d=await request('/movie/now_playing?page=1');const items=(d.results||[]).filter(x=>x.poster_path);renderPosters(items,els.nowPlaying,true);setStatus(els.nowStatus,items.length?'':'표시할 최신 영화가 없습니다.')}catch(e){setStatus(els.nowStatus,e.name==='AbortError'?'':e.message,true)}}
+    function makePoster(item,slider=false){const {tv,title,date}=info(item);const b=document.createElement('button');b.type='button';b.className='poster';b.setAttribute('aria-label',`${title}${date?' '+date.slice(0,4):''} 상세 정보`);b.innerHTML=`<img src="${esc(img(item.poster_path))}" alt="${esc(title)} 포스터" loading="lazy"><span class="media-tag">${tv?'TV':'영화'}</span><span class="caption"><strong>${esc(title)}</strong>${date?`<br><small>${esc(date.slice(0,4))}</small>`:''}${slider?'':`<span class="actions"><span class="btn small">상세 보기</span><span class="btn small secondary" data-review="1">리뷰</span></span>`}</span>`;b.addEventListener('click',e=>{if(e.target.closest('[data-review]')){e.stopPropagation();openReview(item);return}showDetail(item)});return b}
+    function renderPosters(items,target,slider=false){target.replaceChildren(...items.map(x=>makePoster(x,slider)))}
+    els.searchForm.addEventListener('submit',async e=>{e.preventDefault();const q=els.searchInput.value.trim();els.searchSection.classList.toggle('hidden',!q);els.clearSearch.classList.toggle('hidden',!q);if(!q){els.searchResults.replaceChildren();setStatus(els.searchStatus,'');return}if(searchController)searchController.abort();searchController=new AbortController();els.searchResults.replaceChildren();setStatus(els.searchStatus,'검색 중…');try{const d=await request('/search/multi?query='+encodeURIComponent(q),searchController.signal);const items=(d.results||[]).filter(x=>['movie','tv'].includes(x.media_type));renderPosters(items,els.searchResults);setStatus(els.searchStatus,items.length?'':'검색 결과가 없습니다.')}catch(e){if(e.name!=='AbortError')setStatus(els.searchStatus,e.message,true)}});
+    els.clearSearch.addEventListener('click',()=>{els.searchInput.value='';els.searchResults.replaceChildren();els.searchSection.classList.add('hidden');els.clearSearch.classList.add('hidden');els.searchInput.focus()});
+    $('#homeLink').addEventListener('click',()=>{els.searchInput.value='';els.searchSection.classList.add('hidden');els.clearSearch.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})});
+    function openModal(html,cls=''){lastFocus=document.activeElement;els.modalRoot.innerHTML=`<div class="modal-backdrop" data-backdrop><section class="modal ${cls}" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1">${html}</section></div>`;const backdrop=els.modalRoot.querySelector('[data-backdrop]'),modal=backdrop.querySelector('.modal');backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});backdrop.querySelector('.close')?.addEventListener('click',closeModal);modal.focus();document.addEventListener('keydown',modalKey);document.body.style.overflow='hidden'}
+    function closeModal(){els.modalRoot.replaceChildren();document.removeEventListener('keydown',modalKey);document.body.style.overflow='';if(lastFocus?.isConnected)lastFocus.focus()}
+    function modalKey(e){if(e.key==='Escape')closeModal();if(e.key==='Tab'){const m=els.modalRoot.querySelector('[role=dialog]');if(!m)return;const f=[...m.querySelectorAll('button,input,textarea,a,[tabindex="0"]')].filter(x=>!x.disabled);if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}}
+    async function showDetail(item){try{const {tv}=info(item),type=tv?'tv':'movie';openModal('<button class="close" aria-label="닫기">×</button><h2 id="dialogTitle">상세 정보를 불러오는 중…</h2><div class="status">잠시만 기다려 주세요.</div>');const d=await request(`/${type}/${item.id}?append_to_response=credits`);if(!els.modalRoot.querySelector('[role=dialog]'))return;const {title,date}=info({...d,media_type:type});const cast=(d.credits?.cast||[]).slice(0,5).map(x=>x.name).join(', ');els.modalRoot.querySelector('.modal').innerHTML=`<button class="close" aria-label="닫기">×</button><div class="detail-hero">${d.backdrop_path?`<img src="${esc(img(d.backdrop_path,'w1280'))}" alt="">`:''}<div class="detail-overlay"><h2 id="dialogTitle">${esc(title)}</h2><div class="actions"><button class="btn" id="trailerBtn">예고편 보기</button><button class="btn secondary" id="reviewBtn">리뷰 작성</button></div></div></div><p>${esc(d.overview||'상세 줄거리가 등록되지 않은 작품입니다.')}</p><div class="detail-meta"><div><strong>장르:</strong> ${esc((d.genres||[]).map(x=>x.name).join(', ')||'정보 없음')}</div><div><strong>${tv?'첫 방영':'개봉'}:</strong> ${esc(date||'정보 없음')}</div><div><strong>평점:</strong> ${Number.isFinite(d.vote_average)?d.vote_average.toFixed(1):'정보 없음'}</div><div><strong>출연:</strong> ${esc(cast||'정보 없음')}</div></div>`;els.modalRoot.querySelector('.close').addEventListener('click',closeModal);els.modalRoot.querySelector('#trailerBtn').addEventListener('click',()=>showTrailer(d,type));els.modalRoot.querySelector('#reviewBtn').addEventListener('click',()=>{closeModal();openReview({...d,media_type:type})})}catch(e){if(els.modalRoot.querySelector('[role=dialog]'))els.modalRoot.querySelector('.modal').innerHTML=`<button class="close" aria-label="닫기">×</button><h2 id="dialogTitle">상세 정보 오류</h2><p class="error">${esc(e.message)}</p>`;els.modalRoot.querySelector('.close')?.addEventListener('click',closeModal)}}
+    async function showTrailer(item,type){try{const data=await request(`/${type}/${item.id}/videos`);let video=(data.results||[]).find(v=>v.site==='YouTube'&&v.type==='Trailer');if(!video){const en=await request(`/${type}/${item.id}/videos?language=en-US`);video=(en.results||[]).find(v=>v.site==='YouTube'&&v.type==='Trailer')||(en.results||[]).find(v=>v.site==='YouTube')}if(!video)throw new Error('공식 YouTube 예고편을 찾을 수 없습니다.');const safeKey=encodeURIComponent(video.key);openModal(`<button class="close" aria-label="닫기">×</button><h2 id="dialogTitle">예고편</h2><div class="trailer-frame"><iframe src="https://www.youtube-nocookie.com/embed/${safeKey}?autoplay=1&rel=0" title="${esc(video.name||'예고편')}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p><a href="https://www.youtube.com/watch?v=${safeKey}" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a></p>`)}catch(e){openModal(`<button class="close" aria-label="닫기">×</button><h2 id="dialogTitle">예고편을 재생할 수 없습니다</h2><p>${esc(e.message)}</p>`,'small-modal')}}
+    function openReview(item,existing=null){let rating=existing?.rating||5;openModal(`<button class="close" aria-label="닫기">×</button><h2 id="dialogTitle">${existing?'리뷰 수정':'리뷰 작성'} — ${esc(info(item).title)}</h2><div class="form-field"><label>평점</label><div class="rating" role="group" aria-label="평점 선택">${[1,2,3,4,5].map(n=>`<button type="button" class="${n<=rating?'selected':''}" data-rating="${n}" aria-label="${n}점" aria-pressed="${n===rating}">★</button>`).join('')}</div></div><div class="form-field"><label for="reviewText">감상평</label><textarea id="reviewText" maxlength="5000" placeholder="이 작품, 어떠셨나요?">${esc(existing?.content||'')}</textarea><div id="reviewError" class="field-error" role="alert"></div></div><button id="saveReview" class="btn red" style="width:100%">${existing?'수정 저장':'저장'}</button>`, 'small-modal');els.modalRoot.querySelectorAll('[data-rating]').forEach(b=>b.addEventListener('click',()=>{rating=Number(b.dataset.rating);els.modalRoot.querySelectorAll('[data-rating]').forEach(x=>{const on=Number(x.dataset.rating)<=rating;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(Number(x.dataset.rating)===rating))})}));els.modalRoot.querySelector('#saveReview').addEventListener('click',()=>{const content=els.modalRoot.querySelector('#reviewText').value.trim();if(!content){els.modalRoot.querySelector('#reviewError').textContent='감상평을 입력해 주세요.';els.modalRoot.querySelector('#reviewText').focus();return}const entry={id:existing?.id||Date.now(),movie:item,rating,content,date:new Date().toISOString()};reviews=existing?reviews.map(r=>r.id===existing.id?entry:r):[entry,...reviews];persistReviews();renderReviews();closeModal();announce('리뷰를 저장했습니다.')})}
+    function renderReviews(){els.reviewCount.textContent=`(${reviews.length})`;els.emptyLog.classList.toggle('hidden',reviews.length>0);els.reviews.replaceChildren(...reviews.map(r=>{const {title,tv}=info(r.movie);const article=document.createElement('article');article.className='review';article.innerHTML=`<img src="${esc(img(r.movie.poster_path,'w200'))}" alt="${esc(title)} 포스터" loading="lazy"><div class="review-main"><div class="review-top"><div><h3 class="review-title">${esc(title)} <small class="muted">${tv?'TV':'영화'}</small></h3><time class="muted" datetime="${esc(r.date||'')}">${r.date?new Date(r.date).toLocaleDateString('ko-KR'):'날짜 정보 없음'}</time></div><div class="review-actions"><button class="text-btn" data-edit>수정</button><button class="text-btn" data-delete>삭제</button></div></div><div class="stars" aria-label="5점 만점 ${Number(r.rating)||0}점">${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}${'☆'.repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p class="review-content">${esc(r.content)}</p></div>`;article.querySelector('[data-edit]').addEventListener('click',()=>openReview(r.movie,r));article.querySelector('[data-delete]').addEventListener('click',()=>{if(confirm('이 기록을 삭제하시겠습니까?')){reviews=reviews.filter(x=>x.id!==r.id);persistReviews();renderReviews()}});return article}))}
+    $('#liveMessage')||(()=>{const s=document.createElement('div');s.id='liveMessage';s.className='sr-only';s.setAttribute('aria-live','polite');document.body.append(s)})();
+    renderReviews();loadNowPlaying();
+  })();
+  </script>
 </body>
 </html>
-
